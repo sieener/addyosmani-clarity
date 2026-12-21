@@ -1,5 +1,7 @@
 # Clarity
 
+> **Fork (sieener).** This is `sieener/addyosmani-clarity`, a fork of [addyosmani/clarity](https://github.com/addyosmani/clarity) for [agent-setup](https://github.com/jasonsie/agent-setup). The skill lives in `skills/addyosmani-clarity/` and is named `addyosmani-clarity`, so type `/addyosmani-clarity` where this README says `/clarity`. See `FORK.md`.
+
 Clear writing is a matter of understanding what your reader needs, and giving it to them in a way that they can understand.
 
 `clarity` is also an Agent Skill that applies the rules below when you draft, rewrite, or review prose with a coding agent. To install it:
@@ -224,19 +226,19 @@ language as source material, adjudicates patterns in context instead of applying
 and refuses to invent specifics.
 
 ```txt
-SKILL.md                     the operating manual
-commands/                    optional /clarity-interview, -rewrite, -review wrappers
-references/interview.md      questions that get an author's own material onto the page
-references/edit.md           editing diagnoses and fidelity safeguards
-references/longform.md       positive craft for essays, articles, talks, and narrative
-references/medium.md         exceptions for docs, academic, messages, UI, and other media
-references/review.md         review format and verdicts
-evals/cases.json             shared behavioral cases and preservation requirements
-evals/JUDGE.md               blinded comparison protocol
-scripts/prose_stats.py       diagnostic linter, with no composite score by design
-scripts/strip_markdown.py    reduces a markdown draft to the prose a reader reads
-scripts/validate_package.py  package, routing, sample, and eval validation
-site/                        clarity.addy.ie, including the browser editor at /app/
+skills/addyosmani-clarity/SKILL.md                   the operating manual
+commands/                                            optional /clarity-interview, -rewrite, -review wrappers
+skills/addyosmani-clarity/references/interview.md    questions that get an author's own material onto the page
+skills/addyosmani-clarity/references/edit.md         editing diagnoses and fidelity safeguards
+skills/addyosmani-clarity/references/longform.md     positive craft for essays, articles, talks, and narrative
+skills/addyosmani-clarity/references/medium.md       exceptions for docs, academic, messages, UI, and other media
+skills/addyosmani-clarity/references/review.md       review format and verdicts
+evals/cases.json                                     shared behavioral cases and preservation requirements
+evals/JUDGE.md                                       blinded comparison protocol
+skills/addyosmani-clarity/scripts/prose_stats.py     diagnostic linter, with no composite score by design
+skills/addyosmani-clarity/scripts/strip_markdown.py  reduces a markdown draft to the prose a reader reads
+scripts/validate_package.py                          package, routing, sample, and eval validation
+site/                                                clarity.addy.ie, including the browser editor at /app/
 ```
 
 ### Three ways to use it
@@ -329,7 +331,7 @@ failures; the repository does not claim a benchmark win before those results exi
 ### Linting
 
 ```bash
-python3 scripts/strip_markdown.py draft.md | python3 scripts/prose_stats.py -
+python3 skills/addyosmani-clarity/scripts/strip_markdown.py draft.md | python3 skills/addyosmani-clarity/scripts/prose_stats.py -
 ```
 
 The output localizes habits and refuses to produce a score. Read it as a map of where to look.

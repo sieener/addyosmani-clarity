@@ -10,13 +10,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
+SKILL_DIR = ROOT / "skills" / "addyosmani-clarity"
 RUNTIME_FILES = [
-    ROOT / "SKILL.md",
-    ROOT / "references" / "interview.md",
-    ROOT / "references" / "edit.md",
-    ROOT / "references" / "longform.md",
-    ROOT / "references" / "medium.md",
-    ROOT / "references" / "review.md",
+    SKILL_DIR / "SKILL.md",
+    SKILL_DIR / "references" / "interview.md",
+    SKILL_DIR / "references" / "edit.md",
+    SKILL_DIR / "references" / "longform.md",
+    SKILL_DIR / "references" / "medium.md",
+    SKILL_DIR / "references" / "review.md",
 ]
 REQUIRED_FILES = RUNTIME_FILES + [
     ROOT / "commands" / "clarity-interview.md",
@@ -71,7 +72,7 @@ def main() -> int:
     if any(not path.is_file() for path in RUNTIME_FILES):
         fail("cannot measure runtime because a runtime file is missing", failures)
     else:
-        root_words = words(ROOT / "SKILL.md")
+        root_words = words(SKILL_DIR / "SKILL.md")
         runtime_words = sum(words(path) for path in RUNTIME_FILES)
         if root_words > 1500:
             fail(f"SKILL.md is {root_words} words; budget is 1500", failures)
@@ -82,15 +83,15 @@ def main() -> int:
         else:
             passed(f"runtime is {runtime_words} words (budget 5000)")
 
-    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    if not re.search(r"^---\n.*?^name:\s*clarity\s*$.*?^---$", skill, re.M | re.S):
-        fail("SKILL.md frontmatter is missing a valid clarity name", failures)
+    skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+    if not re.search(r"^---\n.*?^name:\s*addyosmani-clarity\s*$.*?^---$", skill, re.M | re.S):
+        fail("SKILL.md frontmatter is missing a valid addyosmani-clarity name", failures)
     elif not re.search(r'^\s+version:\s*["\']\d+\.\d+\.\d+["\']\s*$', skill, re.M):
         fail("SKILL.md metadata.version is missing or not semantic", failures)
     else:
         passed("SKILL.md frontmatter includes name and semantic version")
 
-    searchable = [ROOT / "SKILL.md", ROOT / "README.md", *ROOT.glob("commands/*.md")]
+    searchable = [SKILL_DIR / "SKILL.md", ROOT / "README.md", *ROOT.glob("commands/*.md")]
     retired_hits = []
     for path in searchable:
         text = path.read_text(encoding="utf-8")
